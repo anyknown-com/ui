@@ -5,7 +5,7 @@ import { stylexBabel } from "./stylex.vite.ts"
 export default defineConfig({
 	plugins: [stylexBabel(import.meta.dirname), react()],
 	test: {
-		...(process.env.CI === "true" && { pool: "vmThreads", maxWorkers: 2 }),
+		...(process.env.CI === "true" && { pool: "vmThreads", maxWorkers: 3 }),
 		environment: "jsdom",
 		globals: true,
 		setupFiles: ["./src/test/setup.ts"],
