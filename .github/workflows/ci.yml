@@ -21,7 +21,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm turbo run build typecheck lint fmt:check test site:test
+      - run: pnpm turbo run build check:types lint fmt:check test test:site
       # Not cached: it packs a tarball and resolves the exports map from
       # outside the package, which is exactly what must not go stale.
       - run: node scripts/verify-pack.mjs

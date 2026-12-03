@@ -37,7 +37,7 @@ jobs:
           test "$tag" = "$pkg" || { echo "tag v$tag != package.json $pkg"; exit 1; }
 
       - run: pnpm turbo run build --cache=local:w
-      - run: pnpm turbo run typecheck lint fmt:check test site:test
+      - run: pnpm turbo run check:types lint fmt:check test test:site
       - run: node scripts/verify-pack.mjs
 
       # prepublishOnly would repeat the steps above. pnpm publish is skipped here because its OIDC

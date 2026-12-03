@@ -22,7 +22,13 @@
 			],
 			"outputs": ["dist/**"]
 		},
-		"typecheck": {
+		"typecheck": {},
+		"gen:api-docs": {
+			"cache": false,
+			"inputs": ["src/**", "tsconfig.json", "scripts/api-docs.mjs"]
+		},
+		"check:types": {
+			"dependsOn": ["gen:api-docs"],
 			"inputs": [
 				"src/**",
 				"!src/**/*.md",
@@ -65,6 +71,9 @@
 		},
 		"site:test": {
 			"dependsOn": ["build"]
+		},
+		"test:site": {
+			"dependsOn": ["build", "gen:api-docs"]
 		},
 		"verify:pack": {
 			"cache": false

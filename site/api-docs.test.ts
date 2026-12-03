@@ -1,10 +1,12 @@
 import { readdirSync } from "node:fs"
 import { join } from "node:path"
 import { describe, expect, test } from "vitest"
-import { apiDocs, tokenDocs } from "../scripts/api-docs.mjs"
+import type { ApiComponent, TokenGroup } from "../scripts/api-docs.mjs"
+import api from "./generated/api.json"
+import tokens from "./generated/tokens.json"
 
-const api = apiDocs()
-const byName = (name: string) => api.components.find((c) => c.name === name)
+const components: ApiComponent[] = api.components
+const byName = (name: string) => components.find((c) => c.name === name)
 
 describe("api-docs", () => {
 	test("reads props, defaults, requiredness and JSDoc from the source", () => {
@@ -33,13 +35,13 @@ describe("api-docs", () => {
 		const folders = readdirSync(root, { withFileTypes: true })
 			.filter((d) => d.isDirectory())
 			.map((d) => d.name)
-		const documented = new Set(api.components.map((c) => c.folder))
+		const documented = new Set(components.map((c) => c.folder))
 		// `icon` exports a helper function and a constant, no component
 		expect(folders.filter((f) => !documented.has(f))).toEqual(["icon"])
 	})
 
 	test("reads token groups with light/dark values", () => {
-		const groups = tokenDocs().groups
+		const groups = tokens.groups as TokenGroup[]
 		const color = groups.find((g) => g.name === "color")
 		expect(color?.tokens.find((t) => t.key === "signal")).toMatchObject({
 			light: expect.any(String),
