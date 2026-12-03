@@ -170,7 +170,7 @@ describe("site smoke", () => {
 		for (const demo of DEMOS) expect(document.getElementById(demo.id), demo.id).not.toBeNull()
 	})
 
-	test("every component page renders its sections, demos and props", () => {
+	test("every component page renders its sections, demos, props and situation links", () => {
 		location.hash = ""
 		render(<Site />)
 		for (const name of folders) {
@@ -181,6 +181,16 @@ describe("site smoke", () => {
 			expect(within(main).getByRole("heading", { level: 2, name: "API" })).toBeInTheDocument()
 			for (const demo of DEMOS.filter((d) => d.covers.includes(name)))
 				expect(document.getElementById(demo.id), `${name} → ${demo.id}`).not.toBeNull()
+			const users = SCENES.filter((scene) => scene.meta.uses.includes(name))
+			const heading = within(main).queryByRole("heading", { level: 2, name: "Seen in" })
+			if (users.length === 0) {
+				expect(heading, name).toBeNull()
+				continue
+			}
+			expect(heading, name).not.toBeNull()
+			const block = heading!.closest("section")!
+			const links = [...block.querySelectorAll("a")].map((a) => a.getAttribute("href"))
+			expect(links, name).toEqual(users.map((scene) => `#/situations/${scene.meta.id}`))
 		}
 		goto("#/components/button")
 		expect(screen.getByRole("heading", { level: 3, name: "<Button>" })).toBeInTheDocument()
@@ -211,25 +221,6 @@ describe("site smoke", () => {
 			expect(stage!.childElementCount, name).toBeGreaterThan(0)
 			// the card's name is the link's accessible text; the thumbnail adds none
 			expect(within(card).getByText(COMPONENT_DOCS.get(name)!.title)).toBeInTheDocument()
-		}
-	})
-
-	test("component pages link back to the situations that use them, and only those", () => {
-		location.hash = ""
-		render(<Site />)
-		for (const name of folders) {
-			goto(`#/components/${name}`)
-			const main = screen.getByRole("main")
-			const users = SCENES.filter((scene) => scene.meta.uses.includes(name))
-			const heading = within(main).queryByRole("heading", { level: 2, name: "Seen in" })
-			if (users.length === 0) {
-				expect(heading, name).toBeNull()
-				continue
-			}
-			expect(heading, name).not.toBeNull()
-			const block = heading!.closest("section")!
-			const links = [...block.querySelectorAll("a")].map((a) => a.getAttribute("href"))
-			expect(links, name).toEqual(users.map((scene) => `#/situations/${scene.meta.id}`))
 		}
 	})
 

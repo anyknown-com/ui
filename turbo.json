@@ -50,6 +50,7 @@
 			"inputs": ["$TURBO_DEFAULT$", "!**/*.md", "!**/*.html"]
 		},
 		"test": {
+			"env": ["CI"],
 			"inputs": [
 				"src/**",
 				"!src/**/*.md",

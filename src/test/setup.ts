@@ -2,6 +2,12 @@ import "@testing-library/jest-dom/vitest"
 import { cleanup } from "@testing-library/react"
 import { afterEach, vi } from "vitest"
 
+if (process.env.CI === "true") {
+	const fileContext = Symbol.for("@anyknown/ui/test-file")
+	if (Object.hasOwn(window, fileContext)) throw new Error("Vitest reused the DOM across test files")
+	Object.defineProperty(window, fileContext, { value: true })
+}
+
 if (!window.matchMedia) {
 	window.matchMedia = vi.fn().mockImplementation((query: string) => ({
 		matches: false,
