@@ -15,7 +15,10 @@
 				"!src/**/*.html",
 				"tsconfig.json",
 				"tsconfig.build.json",
-				"scripts/esm-extensions.mjs"
+				"package.json",
+				"scripts/esm-extensions.mjs",
+				"scripts/brand-css.mjs",
+				"scripts/tokens-css.mjs"
 			],
 			"outputs": ["dist/**"]
 		},
